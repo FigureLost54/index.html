@@ -3,20 +3,1150 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#090711">
-<meta name="description" content="Aura, réseau social noir et violet.">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Aura, réseau social.">
 <title>Aura — Réseau social</title>
+
 <style>
-:root{color-scheme:dark;--bg:#090711;--panel:#14111e;--panel2:#1b1728;--text:#f7f4ff;--muted:#a9a1ba;--line:rgba(255,255,255,.11);--purple:#9666ff;--purple2:#bd9aff;--pink:#d98aff;--danger:#ff6b85;--glass:rgba(28,22,44,.78);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{background:radial-gradient(850px 500px at 85% -15%,rgba(128,75,255,.2),transparent 62%),radial-gradient(650px 430px at -15% 50%,rgba(105,54,190,.13),transparent 65%),var(--bg)}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.shell{width:min(100%,850px);min-height:100dvh;margin:auto;padding:17px 16px 112px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 22px}.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:850;letter-spacing:-1px}.brandmark{width:37px;height:37px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#c19cff,#7042e9);box-shadow:0 0 25px #9566ff55;font-weight:900}.topactions{display:flex;gap:8px}.iconbtn{width:42px;height:42px;border:1px solid var(--line);border-radius:15px;background:#ffffff0b;display:grid;place-items:center}.iconbtn svg,.navbtn svg,.action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.panel{border:1px solid var(--line);background:linear-gradient(155deg,#211a32ed,#110e1beF);border-radius:24px;box-shadow:0 18px 55px #0005,inset 0 1px #ffffff0b}.view{display:none;animation:appear .2s ease}.view.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.authbox{width:min(100%,460px);margin:7vh auto 0;padding:27px}.eyebrow{color:var(--purple2);text-transform:uppercase;font-size:11px;font-weight:850;letter-spacing:1.7px}h1{font-size:32px;letter-spacing:-1.1px;margin:9px 0}h2{font-size:21px;letter-spacing:-.5px;margin:0}h3{font-size:16px;margin:0}.sub{color:var(--muted);line-height:1.55;margin:0 0 22px}.field{width:100%;min-height:48px;color:var(--text);background:#ffffff09;border:1px solid var(--line);outline:none;border-radius:15px;padding:12px 14px;margin:6px 0 12px}.field:focus{border-color:#ad86ffbb;box-shadow:0 0 0 3px #9566ff22}textarea.field{min-height:112px;resize:vertical}label{color:#d5cfea;font-size:13px}.btn{border:0;border-radius:15px;min-height:44px;padding:10px 16px;font-weight:780;background:linear-gradient(135deg,#a77cff,#7045e8);box-shadow:0 8px 24px #7c4ced38}.btn.secondary{background:#ffffff0b;border:1px solid var(--line);box-shadow:none}.btn.ghost{background:transparent;color:var(--purple2);box-shadow:none}.btn.danger{background:#ff6b8518;border:1px solid #ff6b8540;color:#ff9bad;box-shadow:none}.full{width:100%}.switchline{display:flex;justify-content:center;gap:7px;align-items:center;margin-top:15px;color:var(--muted);font-size:13px}.switchline button{border:0;background:none;color:var(--purple2);font-weight:750}.textbtn{border:0;background:none;color:var(--purple2);padding:7px 0;font-size:13px;font-weight:700}.error{color:#ff9eae;min-height:18px;font-size:13px;margin:4px 0}.notice{font-size:12px;color:#c5b8df;background:#ffffff08;border:1px solid var(--line);padding:11px 12px;border-radius:13px;line-height:1.45;margin-top:16px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 16px}.muted{color:var(--muted)}.tiny{font-size:12px}.feed{display:grid;gap:13px}.empty{padding:32px 19px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:7px}.post{padding:16px}.posthead{display:flex;align-items:center;gap:11px}.avatar{width:43px;height:43px;flex:0 0 43px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#b38dff,#6238cc);font-weight:850;color:white}.avatar.small{width:35px;height:35px;flex-basis:35px;border-radius:13px;font-size:13px}.avatar.large{width:78px;height:78px;flex-basis:78px;border-radius:26px;font-size:26px}.grow{flex:1;min-width:0}.username{font-weight:800}.postdate{font-size:11px;color:var(--muted);margin-top:2px}.posttext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.58;margin:14px 0}.postactions{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px}.action{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);padding:7px 8px;border-radius:11px;font-size:13px}.action.active{color:#d5b9ff}.action.active svg{fill:#b186ff40;stroke:var(--purple2)}.spacer{flex:1}.searchrow{display:flex;gap:8px}.searchrow .field{margin:0}.userlist{display:grid;gap:9px;margin-top:14px}.useritem{padding:12px;display:flex;align-items:center;gap:11px}.useritem .grow{min-width:0}.bio{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}.profilehead{display:flex;align-items:center;gap:17px;padding:19px}.profileinfo{flex:1;min-width:0}.stats{display:flex;gap:18px;margin-top:12px}.stats b{display:block;font-size:18px}.stats span{color:var(--muted);font-size:11px}.biotext{padding:0 19px 17px;color:#d6d0e3;white-space:pre-wrap}.compose{padding:17px}.compose textarea{min-height:140px}.composefoot{display:flex;justify-content:space-between;align-items:center;gap:10px}.bottomnav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(calc(100% - 28px),560px);height:68px;display:flex;padding:6px;border:1px solid #ffffff24;border-radius:26px;background:#181325d9;backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 12px 45px #0008,inset 0 1px #ffffff1c}.slider{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:20px;background:linear-gradient(135deg,#ab84ff47,#7149cb2b);border:1px solid #c0a3ff33;transition:transform .32s cubic-bezier(.2,.8,.2,1);pointer-events:none}.navbtn{flex:1;position:relative;border:0;background:transparent;color:#9991ab;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:750}.navbtn.active{color:white}.navbtn svg{width:19px;height:19px}.modalback{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:#0009;padding:14px}.modalback.open{display:flex}.modal{width:min(100%,620px);max-height:82dvh;overflow:auto;padding:18px;border:1px solid var(--line);border-radius:25px;background:#151120;box-shadow:0 25px 80px #0009}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.commentlist{display:grid;gap:9px;max-height:42dvh;overflow:auto;margin:12px 0}.comment{padding:11px 13px;border-radius:14px;background:#ffffff0c}.comment strong{font-size:13px;margin-right:6px}.comment p{margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.toast{position:fixed;z-index:80;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#282139;border:1px solid var(--line);border-radius:14px;padding:11px 16px;box-shadow:0 10px 35px #0008;transition:.2s;max-width:calc(100% - 30px);font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.loading{text-align:center;padding:32px 10px;color:var(--muted)}.foot{text-align:center;margin:25px 0 0;color:#746d83;font-size:11px}@media(min-width:760px){.shell{padding-top:26px}.feed{max-width:680px;margin:auto}#exploreView,#profileView,#createView{max-width:680px;margin:auto}}@media(max-width:480px){.shell{padding-left:12px;padding-right:12px}.authbox{margin-top:5vh;padding:21px}.profilehead{align-items:flex-start;gap:12px;padding:15px}.stats{gap:11px}.biotext{padding-left:15px;padding-right:15px}}
+:root{
+  color-scheme:dark;
+  --bg:#000;
+  --panel:#000;
+  --panel2:#121212;
+  --text:#fff;
+  --muted:#a8a8a8;
+  --line:#262626;
+  --blue:#0095f6;
+  --blue-hover:#1877f2;
+  --danger:#ff3040;
+  --story:conic-gradient(
+    from 210deg,
+    #feda75,
+    #fa7e1e,
+    #d62976,
+    #962fbf,
+    #4f5bd5,
+    #feda75
+  );
+  --publication:linear-gradient(
+    165deg,
+    #f8dc55 0%,
+    #f5ad32 13%,
+    #f07b37 27%,
+    #ed4b4f 42%,
+    #e92367 57%,
+    #ca1688 72%,
+    #a216b0 85%,
+    #7128c5 100%
+  );
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,
+              Helvetica,Arial,sans-serif;
+}
+
+*{
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  margin:0;
+  min-height:100%;
+  background:#000;
+  color:var(--text);
+}
+
+body{
+  background:#000;
+}
+
+button,input,textarea{
+  font:inherit;
+}
+
+button{
+  color:inherit;
+  cursor:pointer;
+}
+
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:2px;
+}
+
+.hidden{
+  display:none!important;
+}
+
+.shell{
+  width:min(100%,500px);
+  min-height:100dvh;
+  margin:auto;
+  padding:0 0 calc(72px + env(safe-area-inset-bottom));
+  background:#000;
+}
+
+.topbar{
+  position:sticky;
+  top:0;
+  z-index:30;
+  height:55px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 11px;
+  background:rgba(0,0,0,.97);
+  border-bottom:1px solid transparent;
+}
+
+.top-left{
+  display:flex;
+  align-items:center;
+  min-width:0;
+}
+
+.brand{
+  border:0;
+  background:none;
+  padding:0 4px;
+  font-family:"Snell Roundhand","Segoe Script","Brush Script MT",cursive;
+  font-size:32px;
+  font-weight:600;
+  line-height:1;
+  letter-spacing:-1.5px;
+  white-space:nowrap;
+}
+
+.topactions{
+  display:flex;
+  align-items:center;
+  gap:2px;
+}
+
+.iconbtn{
+  width:40px;
+  height:40px;
+  flex:0 0 40px;
+  padding:0;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  display:grid;
+  place-items:center;
+  color:#fff;
+  font-size:22px;
+}
+
+.iconbtn:active{
+  background:#262626;
+}
+
+.iconbtn svg,
+.action svg,
+.navbtn svg{
+  width:25px;
+  height:25px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.header-create{
+  width:38px;
+  height:44px;
+  padding:0;
+  margin-right:4px;
+  border:0;
+  background:none;
+  display:grid;
+  place-items:center;
+  color:#fff;
+}
+
+.header-create svg{
+  width:24px;
+  height:24px;
+}
+
+body:has(#authView.active) .topbar,
+body:has(#profileSetupView.active) .topbar{
+  display:none;
+}
+
+body:not(:has(#profileView.active)) #editNameTop,
+body:not(:has(#profileView.active)) #logoutBtn{
+  display:none;
+}
+
+.panel{
+  border:0;
+  background:#000;
+  border-radius:0;
+  box-shadow:none;
+}
+
+.view{
+  display:none;
+}
+
+.view.active{
+  display:block;
+  animation:viewAppear .16s ease-out;
+}
+
+@keyframes viewAppear{
+  from{opacity:.75}
+  to{opacity:1}
+}
+
+/* Connexion */
+
+.authbox{
+  width:min(100%,420px);
+  margin:0 auto;
+  padding:62px 32px 30px;
+}
+
+.authbox::before{
+  content:"Aura";
+  display:block;
+  margin-bottom:42px;
+  text-align:center;
+  font-family:"Snell Roundhand","Segoe Script","Brush Script MT",cursive;
+  font-size:58px;
+  line-height:1;
+  letter-spacing:-2px;
+}
+
+.eyebrow{
+  display:none;
+}
+
+h1{
+  margin:0 0 10px;
+  text-align:center;
+  font-size:19px;
+  letter-spacing:-.3px;
+}
+
+h2{
+  margin:0;
+  font-size:20px;
+  letter-spacing:-.3px;
+}
+
+h3{
+  margin:0;
+  font-size:16px;
+}
+
+.sub{
+  margin:0 0 26px;
+  color:var(--muted);
+  text-align:center;
+  font-size:14px;
+  line-height:1.45;
+}
+
+.field{
+  display:block;
+  width:100%;
+  min-height:45px;
+  margin:0 0 9px;
+  padding:12px;
+  color:#fff;
+  caret-color:#fff;
+  background:#121212;
+  border:1px solid #363636;
+  border-radius:6px;
+  outline:none;
+  font-size:14px;
+}
+
+.field::placeholder{
+  color:#8e8e8e;
+}
+
+.field:focus{
+  border-color:#737373;
+  box-shadow:none;
+}
+
+textarea.field{
+  min-height:112px;
+  resize:vertical;
+}
+
+label{
+  display:block;
+  margin:10px 0 5px;
+  color:#d6d6d6;
+  font-size:13px;
+}
+
+.btn{
+  min-height:44px;
+  padding:10px 18px;
+  border:0;
+  border-radius:8px;
+  background:var(--blue);
+  box-shadow:none;
+  color:#fff;
+  font-size:14px;
+  font-weight:650;
+}
+
+.btn:active{
+  background:var(--blue-hover);
+}
+
+.btn.secondary{
+  background:#262626;
+  border:0;
+  color:#fff;
+}
+
+.btn.ghost{
+  padding-left:0;
+  padding-right:0;
+  background:transparent;
+  color:var(--blue);
+}
+
+.btn.danger{
+  background:#262626;
+  border:0;
+  color:#ff6b7d;
+}
+
+.full{
+  width:100%;
+}
+
+#loginBtn,
+#signupBtn{
+  margin-top:9px;
+  border-radius:8px;
+}
+
+.switchline{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin-top:24px;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.switchline button,
+.textbtn{
+  padding:6px 0;
+  border:0;
+  background:none;
+  color:var(--blue);
+  font-size:13px;
+  font-weight:600;
+}
+
+.error{
+  min-height:18px;
+  margin:7px 0;
+  color:#ff7b88;
+  font-size:13px;
+  line-height:1.4;
+}
+
+.notice{
+  margin-top:30px;
+  padding:0;
+  color:#737373;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  text-align:center;
+  font-size:11px;
+  line-height:1.5;
+}
+
+/* En-têtes et états */
+
+.sectionhead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin:0;
+  padding:14px 14px 10px;
+}
+
+.muted{
+  color:var(--muted);
+}
+
+.tiny{
+  font-size:12px;
+}
+
+#homeView .sectionhead{
+  min-height:0;
+  padding:0;
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+
+#syncStatus{
+  white-space:nowrap;
+}
+
+.loading,
+.empty{
+  padding:50px 25px;
+  color:var(--muted);
+  text-align:center;
+  font-size:14px;
+  line-height:1.5;
+}
+
+.empty strong{
+  display:block;
+  margin-bottom:7px;
+  color:#fff;
+  font-size:17px;
+}
+
+/* Rangée supérieure façon stories, sans faux contenu */
+
+.stories{
+  display:flex;
+  gap:16px;
+  min-height:104px;
+  padding:9px 13px 11px;
+  overflow-x:auto;
+  border-bottom:1px solid #161616;
+  scrollbar-width:none;
+}
+
+.stories::-webkit-scrollbar{
+  display:none;
+}
+
+.story-button{
+  width:68px;
+  flex:0 0 68px;
+  padding:0;
+  border:0;
+  background:none;
+  color:#fff;
+}
+
+.story-ring{
+  position:relative;
+  width:66px;
+  height:66px;
+  margin:0 auto 6px;
+  padding:3px;
+  border-radius:50%;
+  background:var(--story);
+}
+
+.story-inner{
+  width:100%;
+  height:100%;
+  display:grid;
+  place-items:center;
+  border:3px solid #000;
+  border-radius:50%;
+  background:#1c1c1c;
+  font-size:28px;
+  font-weight:300;
+}
+
+.story-plus{
+  position:absolute;
+  right:-1px;
+  bottom:0;
+  width:21px;
+  height:21px;
+  display:grid;
+  place-items:center;
+  border:3px solid #000;
+  border-radius:50%;
+  background:var(--blue);
+  color:#fff;
+  font-family:Arial,sans-serif;
+  font-size:15px;
+  font-weight:700;
+  line-height:1;
+}
+
+.story-label{
+  display:block;
+  overflow:hidden;
+  color:#f5f5f5;
+  font-size:11px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Fil d’actualité */
+
+.feed{
+  display:grid;
+  gap:0;
+}
+
+#homeView #feed{
+  width:100%;
+}
+
+.post{
+  position:relative;
+  padding:0 0 13px;
+  border-bottom:1px solid #171717;
+  background:#000;
+}
+
+.posthead{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:53px;
+  padding:8px 11px;
+}
+
+.avatar{
+  position:relative;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
+  display:grid;
+  place-items:center;
+  border:2px solid #d62976;
+  border-radius:50%;
+  background:linear-gradient(145deg,#833ab4,#fd1d1d,#fcb045);
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+}
+
+.avatar.small{
+  width:32px;
+  height:32px;
+  flex-basis:32px;
+  font-size:11px;
+}
+
+.grow{
+  flex:1;
+  min-width:0;
+}
+
+.username{
+  overflow:hidden;
+  color:#fff;
+  font-size:13px;
+  font-weight:650;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.postdate{
+  margin-top:2px;
+  overflow:hidden;
+  color:#a8a8a8;
+  font-size:11px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.posthead .iconbtn{
+  width:32px;
+  height:32px;
+  flex-basis:32px;
+  font-size:21px;
+  letter-spacing:1px;
+}
+
+.posttext{
+  min-height:min(122vw,570px);
+  margin:0;
+  padding:35px 27px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:auto;
+  background:var(--publication);
+  color:#fff;
+  font-size:clamp(20px,5.8vw,28px);
+  font-weight:550;
+  line-height:1.38;
+  letter-spacing:-.45px;
+  text-align:center;
+  text-shadow:0 1px 12px rgba(0,0,0,.13);
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.postactions{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-height:45px;
+  padding:6px 7px 0;
+  border:0;
+}
+
+.action{
+  min-width:40px;
+  min-height:37px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  padding:5px 6px;
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  color:#fff;
+  font-size:13px;
+}
+
+.action:active{
+  opacity:.55;
+}
+
+.action.active{
+  color:var(--danger);
+}
+
+.action.active svg{
+  fill:var(--danger);
+  stroke:var(--danger);
+}
+
+.action[data-action="report"]{
+  color:#a8a8a8;
+  font-size:11px;
+}
+
+.spacer{
+  flex:1;
+}
+
+/* Explorer */
+
+#exploreView .sectionhead h2{
+  font-size:22px;
+}
+
+.searchrow{
+  display:flex;
+  gap:8px;
+  padding:3px 12px 13px;
+}
+
+.searchrow .field{
+  min-height:38px;
+  margin:0;
+  border:0;
+  border-radius:10px;
+  background:#262626;
+}
+
+#searchBtn{
+  min-height:38px;
+  padding:7px 13px;
+  background:#262626;
+  color:#fff;
+}
+
+.userlist{
+  display:grid;
+  gap:0;
+  margin:0;
+  padding:0 4px;
+}
+
+.useritem{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 9px;
+  border-bottom:1px solid #151515;
+}
+
+.useritem .avatar{
+  width:46px;
+  height:46px;
+  flex-basis:46px;
+  font-size:15px;
+}
+
+.useritem .grow{
+  min-width:0;
+}
+
+.bio{
+  margin-top:3px;
+  overflow:hidden;
+  color:var(--muted);
+  font-size:12px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+/* Création */
+
+#createView .sectionhead{
+  padding-top:18px;
+}
+
+.compose{
+  padding:8px 14px 20px;
+}
+
+.compose textarea{
+  min-height:260px;
+  padding:16px;
+  background:#121212;
+  border:0;
+  border-radius:12px;
+  font-size:16px;
+  line-height:1.5;
+}
+
+.composefoot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:7px;
+}
+
+.composefoot .muted{
+  line-height:1.4;
+}
+
+/* Profil */
+
+#profileView>.sectionhead{
+  padding:12px 14px 4px;
+}
+
+#profileView>.sectionhead .eyebrow{
+  display:none;
+}
+
+#profileView>.sectionhead h2{
+  font-size:20px;
+}
+
+#editProfileBtn{
+  min-height:34px;
+  padding:6px 14px;
+  background:#262626;
+  font-size:13px;
+}
+
+.profilehead{
+  display:flex;
+  align-items:center;
+  gap:25px;
+  padding:16px 17px 9px;
+}
+
+.avatar.large{
+  width:84px;
+  height:84px;
+  flex-basis:84px;
+  border:3px solid #d62976;
+  font-size:25px;
+}
+
+.profileinfo{
+  flex:1;
+  min-width:0;
+}
+
+.profileinfo h2{
+  overflow:hidden;
+  font-size:16px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+#profileUsername{
+  margin-top:3px;
+  overflow:hidden;
+  font-size:12px;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+
+.stats{
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  margin-top:13px;
+}
+
+.stats>div{
+  text-align:center;
+}
+
+.stats b{
+  display:block;
+  font-size:16px;
+  line-height:1.15;
+}
+
+.stats span{
+  color:#f5f5f5;
+  font-size:11px;
+}
+
+.biotext{
+  min-height:22px;
+  padding:3px 17px 17px;
+  color:#f5f5f5;
+  font-size:13px;
+  line-height:1.42;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.profile-tabs{
+  height:45px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.profile-tabs span{
+  display:grid;
+  place-items:center;
+  color:#737373;
+}
+
+.profile-tabs span:first-child{
+  color:#fff;
+  border-bottom:1px solid #fff;
+}
+
+.profile-tabs svg{
+  width:23px;
+  height:23px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.6;
+}
+
+#profileView>.sectionhead.profile-posts-title{
+  display:none;
+}
+
+#myPosts.feed{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:2px;
+  max-width:none;
+  margin:0;
+}
+
+#myPosts .post.panel{
+  width:100%;
+  aspect-ratio:1/1;
+  min-width:0;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  background:#111;
+}
+
+#myPosts .posthead,
+#myPosts .postactions{
+  display:none;
+}
+
+#myPosts .posttext{
+  width:100%;
+  height:100%;
+  min-height:0;
+  margin:0;
+  padding:9px;
+  display:-webkit-box;
+  overflow:hidden;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:6;
+  background:var(--publication);
+  font-size:clamp(9px,2.8vw,13px);
+  font-weight:600;
+  line-height:1.3;
+  letter-spacing:0;
+  text-align:center;
+  white-space:pre-wrap;
+}
+
+#myPosts .empty{
+  grid-column:1/-1;
+  min-height:180px;
+  display:grid;
+  place-items:center;
+  padding:35px 20px;
+}
+
+.foot{
+  margin:30px 0 10px;
+  color:#737373;
+  text-align:center;
+  font-size:11px;
+}
+
+/* Navigation inférieure */
+
+.bottomnav{
+  position:fixed;
+  z-index:40;
+  left:50%;
+  bottom:0;
+  transform:translateX(-50%);
+  width:min(100%,500px);
+  height:calc(54px + env(safe-area-inset-bottom));
+  display:flex;
+  align-items:flex-start;
+  padding:0 8px env(safe-area-inset-bottom);
+  border:0;
+  border-top:1px solid #262626;
+  border-radius:0;
+  background:rgba(0,0,0,.98);
+  backdrop-filter:blur(18px);
+  box-shadow:none;
+}
+
+.slider{
+  display:none;
+}
+
+.bottomnav .navbtn{
+  position:relative;
+  flex:1;
+  height:53px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+  border:0;
+  background:transparent;
+  color:#fff;
+}
+
+.bottomnav .navbtn svg{
+  width:27px;
+  height:27px;
+  stroke-width:1.7;
+}
+
+.bottomnav .navbtn.active svg{
+  stroke-width:2.35;
+}
+
+.bottomnav .navbtn:active{
+  opacity:.55;
+}
+
+.bottomnav .navbtn>span{
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%);
+}
+
+/* Fenêtres et commentaires */
+
+.modalback{
+  position:fixed;
+  inset:0;
+  z-index:70;
+  display:none;
+  align-items:flex-end;
+  justify-content:center;
+  padding:0;
+  background:rgba(0,0,0,.72);
+}
+
+.modalback.open{
+  display:flex;
+}
+
+.modal{
+  width:min(100%,500px);
+  max-height:86dvh;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  overflow:auto;
+  border:0;
+  border-radius:16px 16px 0 0;
+  background:#121212;
+  box-shadow:0 -10px 45px rgba(0,0,0,.45);
+}
+
+.modal::before{
+  content:"";
+  display:block;
+  width:38px;
+  height:4px;
+  margin:-8px auto 16px;
+  border-radius:5px;
+  background:#555;
+}
+
+.modalhead{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:15px;
+}
+
+.modalhead .iconbtn{
+  background:#262626;
+  font-size:15px;
+}
+
+.commentlist{
+  display:grid;
+  gap:4px;
+  max-height:48dvh;
+  margin:12px 0 18px;
+  overflow:auto;
+}
+
+.comment{
+  padding:11px 2px;
+  border-bottom:1px solid #262626;
+  border-radius:0;
+  background:transparent;
+}
+
+.comment strong{
+  margin-right:6px;
+  font-size:13px;
+}
+
+.comment p{
+  margin:6px 0 0;
+  color:#f5f5f5;
+  font-size:14px;
+  line-height:1.4;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.toast{
+  position:fixed;
+  z-index:100;
+  left:50%;
+  bottom:calc(72px + env(safe-area-inset-bottom));
+  transform:translate(-50%,15px);
+  max-width:calc(100% - 32px);
+  padding:12px 17px;
+  border:1px solid #363636;
+  border-radius:8px;
+  background:#262626;
+  box-shadow:0 10px 35px #000;
+  color:#fff;
+  font-size:13px;
+  line-height:1.4;
+  text-align:center;
+  opacity:0;
+  pointer-events:none;
+  transition:.2s;
+}
+
+.toast.show{
+  opacity:1;
+  transform:translate(-50%,0);
+}
+
+@media(min-width:501px){
+  .shell,
+  .bottomnav{
+    border-left:1px solid #1d1d1d;
+    border-right:1px solid #1d1d1d;
+  }
+
+  .posttext{
+    min-height:570px;
+  }
+}
+
+@media(max-width:360px){
+  .brand{
+    font-size:29px;
+  }
+
+  .profilehead{
+    gap:16px;
+    padding-left:13px;
+    padding-right:13px;
+  }
+
+  .avatar.large{
+    width:74px;
+    height:74px;
+    flex-basis:74px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
 </style>
 </head>
+
 <body>
 <main class="shell">
+
   <header class="topbar">
-    <div class="brand"><span class="brandmark">A</span><span>aura</span></div>
+    <div class="top-left">
+      <button
+        class="navbtn header-create"
+        data-view="create"
+        type="button"
+        title="Créer une publication"
+        aria-label="Créer une publication">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5"/>
+          <path d="M12 8v8M8 12h8"/>
+        </svg>
+      </button>
+      <div class="brand" aria-label="Aura">Aura</div>
+    </div>
+
     <div class="topactions">
-      <button class="iconbtn hidden" id="refreshBtn" title="Actualiser" aria-label="Actualiser"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.8-2L20 12M4 12l2.7 5a7 7 0 0 0 11.8-2"/></svg></button>
+      <button class="iconbtn hidden" id="refreshBtn" title="Actualiser" aria-label="Actualiser">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 7v5h-5M4 17v-5h5"/>
+          <path d="M5.5 9a7 7 0 0 1 11.8-2L20 12M4 12l2.7 5a7 7 0 0 0 11.8-2"/>
+        </svg>
+      </button>
       <button class="iconbtn hidden" id="editNameTop" title="Modifier mon profil" aria-label="Modifier mon profil">✎</button>
       <button class="iconbtn hidden" id="logoutBtn" title="Déconnexion" aria-label="Déconnexion">↪</button>
     </div>
@@ -29,71 +1159,250 @@
       <p class="sub" id="authSubtitle">Connecte-toi pour retrouver ton compte et ta communauté.</p>
 
       <form id="loginForm">
-        <label for="loginEmail">Adresse e-mail</label><input id="loginEmail" class="field" type="email" autocomplete="email" maxlength="254" required placeholder="toi@exemple.fr">
-        <label for="loginPassword">Mot de passe</label><input id="loginPassword" class="field" type="password" autocomplete="current-password" minlength="6" required placeholder="Ton mot de passe">
+        <label for="loginEmail">Adresse e-mail</label>
+        <input id="loginEmail" class="field" type="email" autocomplete="email" maxlength="254" required placeholder="toi@exemple.fr">
+
+        <label for="loginPassword">Mot de passe</label>
+        <input id="loginPassword" class="field" type="password" autocomplete="current-password" minlength="6" required placeholder="Ton mot de passe">
+
         <p id="loginError" class="error" aria-live="polite"></p>
         <button id="loginBtn" class="btn full" type="submit">Se connecter</button>
-        <div style="text-align:center"><button id="forgotBtn" class="textbtn" type="button">Mot de passe oublié ?</button></div>
-        <div class="switchline">Nouveau sur Aura ? <button id="showSignup" type="button">Créer un compte</button></div>
+
+        <div style="text-align:center">
+          <button id="forgotBtn" class="textbtn" type="button">Mot de passe oublié ?</button>
+        </div>
+
+        <div class="switchline">
+          Nouveau sur Aura ?
+          <button id="showSignup" type="button">Créer un compte</button>
+        </div>
       </form>
 
       <form id="signupForm" class="hidden">
-        <label for="signupName">Nom affiché</label><input id="signupName" class="field" type="text" autocomplete="name" minlength="2" maxlength="35" required placeholder="Ex. Alex">
-        <label for="signupUsername">Nom d'utilisateur</label><input id="signupUsername" class="field" type="text" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.-]{3,20}" required placeholder="ex. alex_23">
-        <label for="signupEmail">Adresse e-mail</label><input id="signupEmail" class="field" type="email" autocomplete="email" maxlength="254" required placeholder="toi@exemple.fr">
-        <label for="signupPassword">Mot de passe (8 caractères minimum)</label><input id="signupPassword" class="field" type="password" autocomplete="new-password" minlength="8" required placeholder="Créer un mot de passe">
-        <label for="signupConfirm">Confirmer le mot de passe</label><input id="signupConfirm" class="field" type="password" autocomplete="new-password" minlength="8" required placeholder="Répéter le mot de passe">
+        <label for="signupName">Nom affiché</label>
+        <input id="signupName" class="field" type="text" autocomplete="name" minlength="2" maxlength="35" required placeholder="Ex. Alex">
+
+        <label for="signupUsername">Nom d'utilisateur</label>
+        <input id="signupUsername" class="field" type="text" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.-]{3,20}" required placeholder="ex. alex_23">
+
+        <label for="signupEmail">Adresse e-mail</label>
+        <input id="signupEmail" class="field" type="email" autocomplete="email" maxlength="254" required placeholder="toi@exemple.fr">
+
+        <label for="signupPassword">Mot de passe (8 caractères minimum)</label>
+        <input id="signupPassword" class="field" type="password" autocomplete="new-password" minlength="8" required placeholder="Créer un mot de passe">
+
+        <label for="signupConfirm">Confirmer le mot de passe</label>
+        <input id="signupConfirm" class="field" type="password" autocomplete="new-password" minlength="8" required placeholder="Répéter le mot de passe">
+
         <p id="signupError" class="error" aria-live="polite"></p>
         <button id="signupBtn" class="btn full" type="submit">Créer mon compte</button>
-        <div class="switchline">Déjà un compte ? <button id="showLogin" type="button">Se connecter</button></div>
+
+        <div class="switchline">
+          Déjà un compte ?
+          <button id="showLogin" type="button">Se connecter</button>
+        </div>
       </form>
-      <div class="notice">Les comptes et mots de passe sont gérés par Firebase Authentication. Les profils et publications sont synchronisés avec Realtime Database. Ton mot de passe n'est jamais enregistré dans la base de données Aura.</div>
+
+      <div class="notice">
+        Les comptes et mots de passe sont gérés par Firebase Authentication.
+        Les profils et publications sont synchronisés avec Realtime Database.
+        Ton mot de passe n'est jamais enregistré dans la base de données Aura.
+      </div>
     </div>
   </section>
 
   <section id="profileSetupView" class="view">
     <div class="panel authbox">
-      <div class="eyebrow">Dernière étape</div><h1>Personnalise ton profil</h1><p class="sub">Ton compte existe. Choisis les informations publiques de ton profil Aura.</p>
+      <div class="eyebrow">Dernière étape</div>
+      <h1>Personnalise ton profil</h1>
+      <p class="sub">Ton compte existe. Choisis les informations publiques de ton profil Aura.</p>
+
       <form id="profileSetupForm">
-        <label for="setupName">Nom affiché</label><input id="setupName" class="field" minlength="2" maxlength="35" required>
-        <label for="setupUsername">Nom d'utilisateur</label><input id="setupUsername" class="field" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.-]{3,20}" required placeholder="ex. alex_23">
-        <label for="setupBio">Biographie (facultatif)</label><textarea id="setupBio" class="field" maxlength="160" placeholder="Quelques mots sur toi…"></textarea>
-        <p id="profileSetupError" class="error" aria-live="polite"></p><button class="btn full" type="submit">Terminer</button>
+        <label for="setupName">Nom affiché</label>
+        <input id="setupName" class="field" minlength="2" maxlength="35" required>
+
+        <label for="setupUsername">Nom d'utilisateur</label>
+        <input id="setupUsername" class="field" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.-]{3,20}" required placeholder="ex. alex_23">
+
+        <label for="setupBio">Biographie (facultatif)</label>
+        <textarea id="setupBio" class="field" maxlength="160" placeholder="Quelques mots sur toi…"></textarea>
+
+        <p id="profileSetupError" class="error" aria-live="polite"></p>
+        <button class="btn full" type="submit">Terminer</button>
       </form>
     </div>
   </section>
 
   <section id="homeView" class="view">
-    <div class="sectionhead"><div><div class="eyebrow">Ton univers</div><h2>Fil d'actualité</h2></div><span class="muted tiny" id="syncStatus">Connexion…</span></div>
-    <div id="feed" class="feed"><div class="panel loading">Connexion à Aura…</div></div>
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Ton univers</div>
+        <h2>Fil d'actualité</h2>
+      </div>
+      <span class="muted tiny" id="syncStatus">Connexion…</span>
+    </div>
+
+    <div class="stories" aria-label="Création rapide">
+      <button class="navbtn story-button" data-view="create" type="button" aria-label="Créer une publication">
+        <span class="story-ring">
+          <span class="story-inner">A</span>
+          <span class="story-plus">+</span>
+        </span>
+        <span class="story-label">Publier</span>
+      </button>
+    </div>
+
+    <div id="feed" class="feed">
+      <div class="panel loading">Connexion à Aura…</div>
+    </div>
   </section>
 
   <section id="exploreView" class="view">
-    <div class="sectionhead"><div><div class="eyebrow">Communauté</div><h2>Explorer</h2></div></div>
-    <div class="searchrow"><input id="searchInput" class="field" type="search" placeholder="Rechercher un membre…"><button id="searchBtn" class="btn" type="button">Chercher</button></div>
-    <div id="searchResults" class="userlist"><div class="panel empty">Recherche des membres Aura.</div></div>
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Communauté</div>
+        <h2>Explorer</h2>
+      </div>
+    </div>
+
+    <div class="searchrow">
+      <input id="searchInput" class="field" type="search" placeholder="Rechercher un membre…">
+      <button id="searchBtn" class="btn" type="button">Chercher</button>
+    </div>
+
+    <div id="searchResults" class="userlist">
+      <div class="panel empty">Recherche des membres Aura.</div>
+    </div>
   </section>
 
   <section id="createView" class="view">
-    <div class="sectionhead"><div><div class="eyebrow">Partager</div><h2>Créer une publication</h2></div></div>
-    <form id="postForm" class="panel compose"><label for="postText">Quoi de neuf ?</label><textarea id="postText" class="field" maxlength="2000" placeholder="Écris quelque chose à partager avec la communauté…" required></textarea><div class="composefoot"><span class="muted tiny"><span id="charCount">0</span>/2000 · Texte uniquement</span><button class="btn" id="publishBtn" type="submit">Publier</button></div><p id="postError" class="error"></p></form>
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Partager</div>
+        <h2>Nouvelle publication</h2>
+      </div>
+    </div>
+
+    <form id="postForm" class="panel compose">
+      <label for="postText">Quoi de neuf ?</label>
+      <textarea id="postText" class="field" maxlength="2000" placeholder="Écris quelque chose à partager avec la communauté…" required></textarea>
+
+      <div class="composefoot">
+        <span class="muted tiny">
+          <span id="charCount">0</span>/2000 · Texte uniquement
+        </span>
+        <button class="btn" id="publishBtn" type="submit">Partager</button>
+      </div>
+
+      <p id="postError" class="error"></p>
+    </form>
   </section>
 
   <section id="profileView" class="view">
-    <div class="sectionhead"><div><div class="eyebrow">Mon espace</div><h2>Profil</h2></div><button class="btn secondary" id="editProfileBtn" type="button">Modifier</button></div>
-    <div class="panel"><div class="profilehead"><div id="profileAvatar" class="avatar large">A</div><div class="profileinfo"><h2 id="profileName">Mon profil</h2><div id="profileUsername" class="muted">@pseudo</div><div class="stats"><div><b id="myPostCount">0</b><span>Publications</span></div><div><b id="myLikeCount">0</b><span>Likes reçus</span></div></div></div></div><div id="profileBio" class="biotext">Aucune biographie.</div></div>
-    <div class="sectionhead" style="margin-top:22px"><h3>Mes publications</h3></div><div id="myPosts" class="feed"><div class="panel empty">Tu n'as pas encore publié.</div></div><div class="foot">Aura · Réseau social indépendant</div>
+    <div class="sectionhead">
+      <div>
+        <div class="eyebrow">Mon espace</div>
+        <h2>Profil</h2>
+      </div>
+      <button class="btn secondary" id="editProfileBtn" type="button">Modifier</button>
+    </div>
+
+    <div class="panel">
+      <div class="profilehead">
+        <div id="profileAvatar" class="avatar large">A</div>
+
+        <div class="profileinfo">
+          <h2 id="profileName">Mon profil</h2>
+          <div id="profileUsername" class="muted">@pseudo</div>
+
+          <div class="stats">
+            <div>
+              <b id="myPostCount">0</b>
+              <span>Publications</span>
+            </div>
+            <div>
+              <b id="myLikeCount">0</b>
+              <span>J’aime reçus</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="profileBio" class="biotext">Aucune biographie.</div>
+    </div>
+
+    <div class="profile-tabs" aria-hidden="true">
+      <span>
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18"/>
+          <path d="M9 3v18M15 3v18M3 9h18M3 15h18"/>
+        </svg>
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24">
+          <rect x="3" y="3" width="18" height="18" rx="3"/>
+          <path d="m10 8 6 4-6 4Z"/>
+        </svg>
+      </span>
+      <span>
+        <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c1.2-4 4-6 8-6s6.8 2 8 6"/>
+        </svg>
+      </span>
+    </div>
+
+    <div class="sectionhead profile-posts-title">
+      <h3>Mes publications</h3>
+    </div>
+
+    <div id="myPosts" class="feed">
+      <div class="panel empty">Tu n'as pas encore publié.</div>
+    </div>
+
+    <div class="foot">Aura · Réseau social indépendant</div>
   </section>
 </main>
 
 <nav id="bottomNav" class="bottomnav hidden" aria-label="Navigation principale">
   <div id="navSlider" class="slider"></div>
-  <button class="navbtn active" data-view="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
-  <button class="navbtn" data-view="explore"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg><span>Explorer</span></button>
-  <button class="navbtn" data-view="create"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M12 8v8M8 12h8"/></svg><span>Créer</span></button>
-  <button class="navbtn" data-view="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4-6 8-6s6.8 2 8 6"/></svg><span>Profil</span></button>
+
+  <button class="navbtn active" data-view="home" aria-label="Accueil">
+    <svg viewBox="0 0 24 24">
+      <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>
+    </svg>
+    <span>Accueil</span>
+  </button>
+
+  <button class="navbtn" data-view="explore" aria-label="Explorer">
+    <svg viewBox="0 0 24 24">
+      <circle cx="10.8" cy="10.8" r="7.2"/>
+      <path d="m16.2 16.2 4.3 4.3"/>
+    </svg>
+    <span>Explorer</span>
+  </button>
+
+  <button class="navbtn" data-view="create" aria-label="Créer">
+    <svg viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="6"/>
+      <path d="M12 8v8M8 12h8"/>
+    </svg>
+    <span>Créer</span>
+  </button>
+
+  <button class="navbtn" data-view="profile" aria-label="Profil">
+    <svg viewBox="0 0 24 24">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 21c1.2-4 4-6 8-6s6.8 2 8 6"/>
+    </svg>
+    <span>Profil</span>
+  </button>
 </nav>
-<div id="modalBack" class="modalback" role="dialog" aria-modal="true"><div id="modal" class="modal"></div></div>
+
+<div id="modalBack" class="modalback" role="dialog" aria-modal="true">
+  <div id="modal" class="modal"></div>
+</div>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script type="module">
@@ -108,9 +1417,7 @@ import {
   getDatabase, ref, get, set, update, push, remove, onValue,
   runTransaction
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
-
 'use strict';
-
 // Configuration de l'application Aura fournie depuis Firebase Console.
 const firebaseConfig = {
   apiKey: "AIzaSyAR3GAiK2m2DX5yKR43PyQDpZLCZyxPT0c",
@@ -121,19 +1428,16 @@ const firebaseConfig = {
   messagingSenderId: "898446042871",
   appId: "1:898446042871:web:4d529c1d26cc8173de15f2"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 auth.languageCode = 'fr';
-
 const $ = selector => document.querySelector(selector);
 const $$ = selector => [...document.querySelectorAll(selector)];
 const state = {
   user: null, uid: null, me: null, profiles: {}, posts: {}, view: 'home',
   stopPosts: null, stopProfiles: null, activeUid: null, authFlow: false
 };
-
 function esc(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -225,7 +1529,6 @@ function showApp() {
   $('#logoutBtn').classList.remove('hidden');
   showView('home');
 }
-
 async function reserveUsername(username, uid) {
   const usernameRef = ref(db, `aura/usernames/${username}`);
   const result = await runTransaction(usernameRef, current => {
@@ -295,7 +1598,6 @@ function subscribeToData() {
     setStatus('Synchronisé');
   }, error => { setStatus('Erreur de synchronisation'); toast(explainAuthError(error)); });
 }
-
 function renderPost(id, post) {
   if (!post || typeof post !== 'object') return '';
   const liked = !!post.likes?.[state.uid];
@@ -337,7 +1639,6 @@ function renderSearchResults(query = '') {
   $('#searchResults').innerHTML = members.length ? members.map(([, profile]) => `<div class="panel useritem"><div class="avatar">${esc(initials(profile.displayName))}</div><div class="grow"><div class="username">${esc(profile.displayName || profile.username || 'Membre Aura')}</div><div class="bio">@${esc(profile.username || '')} · ${esc(profile.bio || 'Membre Aura')}</div></div></div>`).join('') : '<div class="panel empty">Aucun membre trouvé.</div>';
 }
 function searchUsers() { renderSearchResults($('#searchInput').value); }
-
 async function refreshAll() {
   try {
     const [postsSnapshot, profilesSnapshot] = await Promise.all([
@@ -355,10 +1656,8 @@ async function refreshAll() {
     toast(explainAuthError(error));
   }
 }
-
 $('#showSignup').addEventListener('click', () => setAuthMode('signup'));
 $('#showLogin').addEventListener('click', () => setAuthMode('login'));
-
 $('#loginForm').addEventListener('submit', async event => {
   event.preventDefault();
   const button = $('#loginBtn');
@@ -375,7 +1674,6 @@ $('#loginForm').addEventListener('submit', async event => {
     setBusy(button, false);
   }
 });
-
 $('#signupForm').addEventListener('submit', async event => {
   event.preventDefault();
   const button = $('#signupBtn');
@@ -423,7 +1721,6 @@ $('#signupForm').addEventListener('submit', async event => {
     setBusy(button, false);
   }
 });
-
 $('#forgotBtn').addEventListener('click', async () => {
   const email = $('#loginEmail').value.trim();
   if (!email) { $('#loginError').textContent = 'Saisis ton adresse e-mail avant de demander une réinitialisation.'; return; }
@@ -434,7 +1731,6 @@ $('#forgotBtn').addEventListener('click', async () => {
     $('#loginError').textContent = explainAuthError(error);
   }
 });
-
 $('#profileSetupForm').addEventListener('submit', async event => {
   event.preventDefault();
   const user = auth.currentUser;
@@ -454,7 +1750,6 @@ $('#profileSetupForm').addEventListener('submit', async event => {
     $('#profileSetupError').textContent = explainAuthError(error);
   }
 });
-
 $('#postText').addEventListener('input', () => { $('#charCount').textContent = $('#postText').value.length; });
 $('#postForm').addEventListener('submit', async event => {
   event.preventDefault();
@@ -482,7 +1777,6 @@ $('#postForm').addEventListener('submit', async event => {
     setBusy(button, false);
   }
 });
-
 async function toggleLike(postId) {
   const post = state.posts[postId];
   if (!post || !state.user) return;
@@ -549,7 +1843,6 @@ $('#refreshBtn').addEventListener('click', refreshAll);
 $$('.navbtn').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
 $('#editNameTop').addEventListener('click', () => editProfile());
 $('#editProfileBtn').addEventListener('click', () => editProfile());
-
 async function saveProfileChanges(profile) {
   const oldUsername = state.me.username;
   const newUsername = profile.username.toLowerCase();
@@ -599,7 +1892,6 @@ function editProfile() {
     } catch (error) { $('#editError').textContent = explainAuthError(error); }
   };
 }
-
 $('#logoutBtn').addEventListener('click', async () => {
   if (!confirm('Se déconnecter de ton compte Aura ?')) return;
   try {
@@ -611,7 +1903,6 @@ $('#logoutBtn').addEventListener('click', async () => {
   } catch (error) { toast(explainAuthError(error)); }
 });
 $('#modalBack').addEventListener('click', event => { if (event.target === $('#modalBack')) $('#modalBack').classList.remove('open'); });
-
 async function start() {
   try {
     await setPersistence(auth, browserLocalPersistence);
@@ -630,7 +1921,6 @@ async function start() {
     $('#loginError').textContent = explainAuthError(error);
   }
 }
-
 start();
 </script>
 </body>
