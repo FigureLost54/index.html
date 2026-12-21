@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<meta name="description" content="Aura, réseau social noir et violet.">
+<title>Aura — Réseau social</title>
+<style>
+:root{color-scheme:dark;--bg:#090711;--panel:#14111e;--panel2:#1b1728;--text:#f7f4ff;--muted:#a9a1ba;--line:rgba(255,255,255,.11);--purple:#9666ff;--purple2:#bd9aff;--pink:#d98aff;--danger:#ff6b85;--glass:rgba(28,22,44,.78);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--text)}body{background:radial-gradient(850px 500px at 85% -15%,rgba(128,75,255,.2),transparent 62%),radial-gradient(650px 430px at -15% 50%,rgba(105,54,190,.13),transparent 65%),var(--bg)}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}.shell{width:min(100%,850px);min-height:100dvh;margin:auto;padding:17px 16px 112px}.topbar{display:flex;align-items:center;justify-content:space-between;padding:8px 2px 22px}.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:850;letter-spacing:-1px}.brandmark{width:37px;height:37px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#c19cff,#7042e9);box-shadow:0 0 25px #9566ff55;font-weight:900}.topactions{display:flex;gap:8px}.iconbtn{width:42px;height:42px;border:1px solid var(--line);border-radius:15px;background:#ffffff0b;display:grid;place-items:center}.iconbtn svg,.navbtn svg,.action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.panel{border:1px solid var(--line);background:linear-gradient(155deg,#211a32ed,#110e1beF);border-radius:24px;box-shadow:0 18px 55px #0005,inset 0 1px #ffffff0b}.view{display:none;animation:appear .2s ease}.view.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.authbox{width:min(100%,460px);margin:7vh auto 0;padding:27px}.eyebrow{color:var(--purple2);text-transform:uppercase;font-size:11px;font-weight:850;letter-spacing:1.7px}h1{font-size:32px;letter-spacing:-1.1px;margin:9px 0}h2{font-size:21px;letter-spacing:-.5px;margin:0}h3{font-size:16px;margin:0}.sub{color:var(--muted);line-height:1.55;margin:0 0 22px}.field{width:100%;min-height:48px;color:var(--text);background:#ffffff09;border:1px solid var(--line);outline:none;border-radius:15px;padding:12px 14px;margin:6px 0 12px}.field:focus{border-color:#ad86ffbb;box-shadow:0 0 0 3px #9566ff22}textarea.field{min-height:112px;resize:vertical}label{color:#d5cfea;font-size:13px}.btn{border:0;border-radius:15px;min-height:44px;padding:10px 16px;font-weight:780;background:linear-gradient(135deg,#a77cff,#7045e8);box-shadow:0 8px 24px #7c4ced38}.btn.secondary{background:#ffffff0b;border:1px solid var(--line);box-shadow:none}.btn.ghost{background:transparent;color:var(--purple2);box-shadow:none}.btn.danger{background:#ff6b8518;border:1px solid #ff6b8540;color:#ff9bad;box-shadow:none}.full{width:100%}.switchline{display:flex;justify-content:center;gap:7px;align-items:center;margin-top:15px;color:var(--muted);font-size:13px}.switchline button{border:0;background:none;color:var(--purple2);font-weight:750}.textbtn{border:0;background:none;color:var(--purple2);padding:7px 0;font-size:13px;font-weight:700}.error{color:#ff9eae;min-height:18px;font-size:13px;margin:4px 0}.notice{font-size:12px;color:#c5b8df;background:#ffffff08;border:1px solid var(--line);padding:11px 12px;border-radius:13px;line-height:1.45;margin-top:16px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:5px 0 16px}.muted{color:var(--muted)}.tiny{font-size:12px}.feed{display:grid;gap:13px}.empty{padding:32px 19px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:7px}.post{padding:16px}.posthead{display:flex;align-items:center;gap:11px}.avatar{width:43px;height:43px;flex:0 0 43px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,#b38dff,#6238cc);font-weight:850;color:white}.avatar.small{width:35px;height:35px;flex-basis:35px;border-radius:13px;font-size:13px}.avatar.large{width:78px;height:78px;flex-basis:78px;border-radius:26px;font-size:26px}.grow{flex:1;min-width:0}.username{font-weight:800}.postdate{font-size:11px;color:var(--muted);margin-top:2px}.posttext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.58;margin:14px 0}.postactions{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding-top:10px}.action{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--muted);padding:7px 8px;border-radius:11px;font-size:13px}.action.active{color:#d5b9ff}.action.active svg{fill:#b186ff40;stroke:var(--purple2)}.spacer{flex:1}.searchrow{display:flex;gap:8px}.searchrow .field{margin:0}.userlist{display:grid;gap:9px;margin-top:14px}.useritem{padding:12px;display:flex;align-items:center;gap:11px}.useritem .grow{min-width:0}.bio{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}.profilehead{display:flex;align-items:center;gap:17px;padding:19px}.profileinfo{flex:1;min-width:0}.stats{display:flex;gap:18px;margin-top:12px}.stats b{display:block;font-size:18px}.stats span{color:var(--muted);font-size:11px}.biotext{padding:0 19px 17px;color:#d6d0e3;white-space:pre-wrap}.compose{padding:17px}.compose textarea{min-height:140px}.composefoot{display:flex;justify-content:space-between;align-items:center;gap:10px}.bottomnav{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(calc(100% - 28px),560px);height:68px;display:flex;padding:6px;border:1px solid #ffffff24;border-radius:26px;background:#181325d9;backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 12px 45px #0008,inset 0 1px #ffffff1c}.slider{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:20px;background:linear-gradient(135deg,#ab84ff47,#7149cb2b);border:1px solid #c0a3ff33;transition:transform .32s cubic-bezier(.2,.8,.2,1);pointer-events:none}.navbtn{flex:1;position:relative;border:0;background:transparent;color:#9991ab;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;font-weight:750}.navbtn.active{color:white}.navbtn svg{width:19px;height:19px}.modalback{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:#0009;padding:14px}.modalback.open{display:flex}.modal{width:min(100%,620px);max-height:82dvh;overflow:auto;padding:18px;border:1px solid var(--line);border-radius:25px;background:#151120;box-shadow:0 25px 80px #0009}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.commentlist{display:grid;gap:9px;max-height:42dvh;overflow:auto;margin:12px 0}.comment{padding:11px 13px;border-radius:14px;background:#ffffff0c}.comment strong{font-size:13px;margin-right:6px}.comment p{margin:5px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}.toast{position:fixed;z-index:80;left:50%;bottom:96px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#282139;border:1px solid var(--line);border-radius:14px;padding:11px 16px;box-shadow:0 10px 35px #0008;transition:.2s;max-width:calc(100% - 30px);font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}.loading{text-align:center;padding:32px 10px;color:var(--muted)}.foot{text-align:center;margin:25px 0 0;color:#746d83;font-size:11px}@media(min-width:760px){.shell{padding-top:26px}.feed{max-width:680px;margin:auto}#exploreView,#profileView,#createView{max-width:680px;margin:auto}}@media(max-width:480px){.shell{padding-left:12px;padding-right:12px}.authbox{margin-top:5vh;padding:21px}.profilehead{align-items:flex-start;gap:12px;padding:15px}.stats{gap:11px}.biotext{padding-left:15px;padding-right:15px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <div class="brand"><span class="brandmark">A</span><span>aura</span></div>
+    <div class="topactions">
+      <button class="iconbtn hidden" id="refreshBtn" title="Actualiser" aria-label="Actualiser"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.5 9a7 7 0 0 1 11.8-2L20 12M4 12l2.7 5a7 7 0 0 0 11.8-2"/></svg></button>
+      <button class="iconbtn hidden" id="editNameTop" title="Modifier mon profil" aria-label="Modifier mon profil">✎</button>
+      <button class="iconbtn hidden" id="logoutBtn" title="Déconnexion" aria-label="Déconnexion">↪</button>
+    </div>
+  </header>
+
+  <section id="authView" class="view active">
+    <div class="panel authbox">
+      <div class="eyebrow">Ton espace social</div>
+      <h1 id="authTitle">Bienvenue sur Aura</h1>
+      <p class="sub" id="authSubtitle">Connecte-toi pour retrouver ton compte et ta communauté.</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Adresse e-mail</label><input id="loginEmail" class="field" type="email" autocomplete="email" maxlength="254" required placeholder="toi@exemple.fr">
+        <label for="loginPassword">Mot de passe</label><input id="loginPassword" class="field" type="password" autocomplete="current-password" minlength="6" required placeholder="Ton mot de passe">
+        <p id="loginError" class="error" aria-live="polite"></p>
+        <button id="loginBtn" class="btn full" type="submit">Se connecter</button>
+        <div style="text-align:center"><button id="forgotBtn" class="textbtn" type="button">Mot de passe oublié ?</button></div>
+        <div class="switchline">Nouveau sur Aura ? <button id="showSignup" type="button">Créer un compte</button></div>
+      </form>
+
+      <form id="signupForm" class="hidden">
+        <label for="signupName">Nom affiché</label><input id="signupName" class="field" type="text" autocomplete="name" minlength="2" maxlength="35" required placeholder="Ex. Alex">
+        <label for="signupUsername">Nom d'utilisateur</label><input id="signupUsername" class="field" type="text" autocomplete="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.-]{3,20}" required placeholder="ex. alex_23">
+        <label for="signupEmail">Adresse e-mail</label><input id="signupEmail" class="field" type="email" autocomplete="email" maxlength="254" required placeholder="toi@exemple.fr">
+        <label for="signupPassword">Mot de passe (8 caractères minimum)</label><input id="signupPassword" class="field" type="password" autocomplete="new-password" minlength="8" required placeholder="Créer un mot de passe">
+        <label for="signupConfirm">Confirmer le mot de passe</label><input id="signupConfirm" class="field" type="password" autocomplete="new-password" minlength="8" required placeholder="Répéter le mot de passe">
+        <p id="signupError" class="error" aria-live="polite"></p>
+        <button id="signupBtn" class="btn full" type="submit">Créer mon compte</button>
+        <div class="switchline">Déjà un compte ? <button id="showLogin" type="button">Se connecter</button></div>
+      </form>
+      <div class="notice">Les comptes et mots de passe sont gérés par Firebase Authentication. Les profils et publications sont synchronisés avec Realtime Database. Ton mot de passe n'est jamais enregistré dans la base de données Aura.</div>
+    </div>
+  </section>
+
+  <section id="profileSetupView" class="view">
+    <div class="panel authbox">
+      <div class="eyebrow">Dernière étape</div><h1>Personnalise ton profil</h1><p class="sub">Ton compte existe. Choisis les informations publiques de ton profil Aura.</p>
+      <form id="profileSetupForm">
+        <label for="setupName">Nom affiché</label><input id="setupName" class="field" minlength="2" maxlength="35" required>
+        <label for="setupUsername">Nom d'utilisateur</label><input id="setupUsername" class="field" minlength="3" maxlength="20" pattern="[A-Za-z0-9_.-]{3,20}" required placeholder="ex. alex_23">
+        <label for="setupBio">Biographie (facultatif)</label><textarea id="setupBio" class="field" maxlength="160" placeholder="Quelques mots sur toi…"></textarea>
+        <p id="profileSetupError" class="error" aria-live="polite"></p><button class="btn full" type="submit">Terminer</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="homeView" class="view">
+    <div class="sectionhead"><div><div class="eyebrow">Ton univers</div><h2>Fil d'actualité</h2></div><span class="muted tiny" id="syncStatus">Connexion…</span></div>
+    <div id="feed" class="feed"><div class="panel loading">Connexion à Aura…</div></div>
+  </section>
+
+  <section id="exploreView" class="view">
+    <div class="sectionhead"><div><div class="eyebrow">Communauté</div><h2>Explorer</h2></div></div>
+    <div class="searchrow"><input id="searchInput" class="field" type="search" placeholder="Rechercher un membre…"><button id="searchBtn" class="btn" type="button">Chercher</button></div>
+    <div id="searchResults" class="userlist"><div class="panel empty">Recherche des membres Aura.</div></div>
+  </section>
+
+  <section id="createView" class="view">
+    <div class="sectionhead"><div><div class="eyebrow">Partager</div><h2>Créer une publication</h2></div></div>
+    <form id="postForm" class="panel compose"><label for="postText">Quoi de neuf ?</label><textarea id="postText" class="field" maxlength="2000" placeholder="Écris quelque chose à partager avec la communauté…" required></textarea><div class="composefoot"><span class="muted tiny"><span id="charCount">0</span>/2000 · Texte uniquement</span><button class="btn" id="publishBtn" type="submit">Publier</button></div><p id="postError" class="error"></p></form>
+  </section>
+
+  <section id="profileView" class="view">
+    <div class="sectionhead"><div><div class="eyebrow">Mon espace</div><h2>Profil</h2></div><button class="btn secondary" id="editProfileBtn" type="button">Modifier</button></div>
+    <div class="panel"><div class="profilehead"><div id="profileAvatar" class="avatar large">A</div><div class="profileinfo"><h2 id="profileName">Mon profil</h2><div id="profileUsername" class="muted">@pseudo</div><div class="stats"><div><b id="myPostCount">0</b><span>Publications</span></div><div><b id="myLikeCount">0</b><span>Likes reçus</span></div></div></div></div><div id="profileBio" class="biotext">Aucune biographie.</div></div>
+    <div class="sectionhead" style="margin-top:22px"><h3>Mes publications</h3></div><div id="myPosts" class="feed"><div class="panel empty">Tu n'as pas encore publié.</div></div><div class="foot">Aura · Réseau social indépendant</div>
+  </section>
+</main>
+
+<nav id="bottomNav" class="bottomnav hidden" aria-label="Navigation principale">
+  <div id="navSlider" class="slider"></div>
+  <button class="navbtn active" data-view="home"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
+  <button class="navbtn" data-view="explore"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 4.3 4.3"/></svg><span>Explorer</span></button>
+  <button class="navbtn" data-view="create"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="6"/><path d="M12 8v8M8 12h8"/></svg><span>Créer</span></button>
+  <button class="navbtn" data-view="profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4-6 8-6s6.8 2 8 6"/></svg><span>Profil</span></button>
+</nav>
+<div id="modalBack" class="modalback" role="dialog" aria-modal="true"><div id="modal" class="modal"></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth, setPersistence, browserLocalPersistence,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  sendPasswordResetEmail, signOut, onAuthStateChanged,
+  updateProfile, deleteUser
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getDatabase, ref, get, set, update, push, remove, onValue,
+  runTransaction
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+
+'use strict';
+
+// Configuration de l'application Aura fournie depuis Firebase Console.
+const firebaseConfig = {
+  apiKey: "AIzaSyAR3GAiK2m2DX5yKR43PyQDpZLCZyxPT0c",
+  authDomain: "reseau-social-35b95.firebaseapp.com",
+  databaseURL: "https://reseau-social-35b95-default-rtdb.europe-west1.firebasedatabase.app",
+  projectId: "reseau-social-35b95",
+  storageBucket: "reseau-social-35b95.firebasestorage.app",
+  messagingSenderId: "898446042871",
+  appId: "1:898446042871:web:4d529c1d26cc8173de15f2"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+auth.languageCode = 'fr';
+
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
+const state = {
+  user: null, uid: null, me: null, profiles: {}, posts: {}, view: 'home',
+  stopPosts: null, stopProfiles: null, activeUid: null, authFlow: false
+};
+
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+}
+function initials(value) {
+  return String(value || 'A').trim().split(/\s+/).map(part => part[0] || '').join('').slice(0, 2).toUpperCase() || 'A';
+}
+function dateLabel(value) {
+  if (!value) return 'à l’instant';
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? 'à l’instant' : date.toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' });
+}
+function toast(message) {
+  const element = $('#toast');
+  element.textContent = message;
+  element.classList.add('show');
+  clearTimeout(element._timer);
+  element._timer = setTimeout(() => element.classList.remove('show'), 2800);
+}
+function setStatus(message) { $('#syncStatus').textContent = message; }
+function setBusy(button, busy, label) {
+  if (!button) return;
+  if (busy) {
+    button.dataset.originalText = button.textContent;
+    button.textContent = label || 'Patiente…';
+    button.disabled = true;
+  } else {
+    button.textContent = button.dataset.originalText || button.textContent;
+    button.disabled = false;
+  }
+}
+function explainAuthError(error) {
+  const code = error?.code || '';
+  const messages = {
+    'auth/email-already-in-use': 'Cette adresse e-mail possède déjà un compte.',
+    'auth/invalid-email': 'Cette adresse e-mail est invalide.',
+    'auth/weak-password': 'Le mot de passe est trop faible. Utilise au moins 8 caractères.',
+    'auth/invalid-credential': 'Adresse e-mail ou mot de passe incorrect.',
+    'auth/user-not-found': 'Aucun compte ne correspond à cette adresse.',
+    'auth/wrong-password': 'Mot de passe incorrect.',
+    'auth/too-many-requests': 'Trop de tentatives. Réessaie plus tard.',
+    'auth/network-request-failed': 'Connexion impossible. Vérifie ta connexion Internet.',
+    'auth/operation-not-allowed': 'La connexion e-mail/mot de passe n’est pas activée dans Firebase Authentication.',
+    'auth/unauthorized-domain': 'Ce domaine GitHub Pages n’est pas autorisé dans Firebase Authentication.',
+    'auth/api-key-not-valid.-please-pass-a-valid-api-key.': 'La clé API Firebase est refusée. Vérifie la configuration Web du projet.',
+    'PERMISSION_DENIED': 'Firebase a refusé cette opération. Vérifie les règles Realtime Database fournies avec le projet.'
+  };
+  return messages[code] || error?.message || 'Une erreur inattendue est survenue.';
+}
+function showAuth(mode = 'login') {
+  state.user = null; state.uid = null; state.me = null; state.activeUid = null;
+  cleanupListeners();
+  $('#authView').classList.add('active');
+  $('#profileSetupView').classList.remove('active');
+  ['homeView', 'exploreView', 'createView', 'profileView'].forEach(id => $('#' + id).classList.remove('active'));
+  $('#bottomNav').classList.add('hidden');
+  $('#refreshBtn').classList.add('hidden'); $('#editNameTop').classList.add('hidden'); $('#logoutBtn').classList.add('hidden');
+  setAuthMode(mode);
+}
+function setAuthMode(mode) {
+  const signup = mode === 'signup';
+  $('#loginForm').classList.toggle('hidden', signup);
+  $('#signupForm').classList.toggle('hidden', !signup);
+  $('#authTitle').textContent = signup ? 'Rejoins Aura' : 'Bienvenue sur Aura';
+  $('#authSubtitle').textContent = signup ? 'Crée ton compte et retrouve ta communauté sur tous tes appareils.' : 'Connecte-toi pour retrouver ton compte et ta communauté.';
+  $('#loginError').textContent = ''; $('#signupError').textContent = '';
+}
+function showView(name) {
+  state.view = name;
+  $$('.view').forEach(element => element.classList.toggle('active', element.id === name + 'View'));
+  $$('.navbtn').forEach(button => button.classList.toggle('active', button.dataset.view === name));
+  const index = ['home', 'explore', 'create', 'profile'].indexOf(name);
+  $('#navSlider').style.transform = `translateX(${Math.max(index, 0) * 100}%)`;
+  if (name === 'profile') renderProfile();
+  if (name === 'explore') searchUsers();
+}
+function cleanupListeners() {
+  if (state.stopPosts) state.stopPosts();
+  if (state.stopProfiles) state.stopProfiles();
+  state.stopPosts = null; state.stopProfiles = null;
+}
+function showApp() {
+  $('#authView').classList.remove('active');
+  $('#profileSetupView').classList.remove('active');
+  $('#bottomNav').classList.remove('hidden');
+  $('#refreshBtn').classList.remove('hidden');
+  $('#editNameTop').classList.remove('hidden');
+  $('#logoutBtn').classList.remove('hidden');
+  showView('home');
+}
+
+async function reserveUsername(username, uid) {
+  const usernameRef = ref(db, `aura/usernames/${username}`);
+  const result = await runTransaction(usernameRef, current => {
+    if (current === null || current === uid) return uid;
+    return;
+  }, { applyLocally: false });
+  if (!result.committed) throw new Error('Ce nom d’utilisateur est déjà pris. Choisis-en un autre.');
+  return usernameRef;
+}
+async function writeNewProfile(user, profile) {
+  const username = profile.username.toLowerCase();
+  await reserveUsername(username, user.uid);
+  try {
+    await set(ref(db, `aura/profiles/${user.uid}`), {
+      uid: user.uid,
+      displayName: profile.displayName,
+      username,
+      bio: profile.bio || '',
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    });
+    await updateProfile(user, { displayName: profile.displayName });
+  } catch (error) {
+    try { await remove(ref(db, `aura/usernames/${username}`)); } catch (_) {}
+    throw error;
+  }
+}
+async function loadUserSession(user) {
+  if (!user) return;
+  if (state.activeUid === user.uid && state.me && state.stopPosts && state.stopProfiles) return;
+  cleanupListeners();
+  state.user = user; state.uid = user.uid; state.activeUid = user.uid;
+  setStatus('Chargement du compte…');
+  try {
+    const profileSnapshot = await get(ref(db, `aura/profiles/${user.uid}`));
+    if (!profileSnapshot.exists()) {
+      $('#authView').classList.remove('active');
+      ['homeView', 'exploreView', 'createView', 'profileView'].forEach(id => $('#' + id).classList.remove('active'));
+      $('#bottomNav').classList.add('hidden');
+      $('#profileSetupView').classList.add('active');
+      $('#setupName').value = user.displayName || '';
+      $('#setupUsername').value = '';
+      $('#setupBio').value = '';
+      $('#profileSetupError').textContent = '';
+      return;
+    }
+    state.me = profileSnapshot.val();
+    showApp();
+    subscribeToData();
+  } catch (error) {
+    state.activeUid = null;
+    showAuth('login');
+    $('#loginError').textContent = explainAuthError(error);
+  }
+}
+function subscribeToData() {
+  cleanupListeners();
+  setStatus('Synchronisation…');
+  state.stopPosts = onValue(ref(db, 'aura/posts'), snapshot => {
+    state.posts = snapshot.val() || {};
+    renderFeed();
+    if (state.view === 'profile') renderProfile();
+  }, error => { setStatus('Erreur de synchronisation'); toast(explainAuthError(error)); });
+  state.stopProfiles = onValue(ref(db, 'aura/profiles'), snapshot => {
+    state.profiles = snapshot.val() || {};
+    if (state.view === 'explore') searchUsers();
+    setStatus('Synchronisé');
+  }, error => { setStatus('Erreur de synchronisation'); toast(explainAuthError(error)); });
+}
+
+function renderPost(id, post) {
+  if (!post || typeof post !== 'object') return '';
+  const liked = !!post.likes?.[state.uid];
+  const likeCount = Object.keys(post.likes || {}).length;
+  const commentCount = Object.keys(post.comments || {}).length;
+  const isMine = post.uid === state.uid;
+  return `<article class="panel post" data-post="${esc(id)}">
+    <div class="posthead"><div class="avatar">${esc(initials(post.displayName || post.username))}</div>
+      <div class="grow"><div class="username">${esc(post.displayName || post.username || 'Membre Aura')}</div><div class="postdate">@${esc(post.username || 'membre')} · ${esc(dateLabel(post.createdAt))}</div></div>
+      ${isMine ? '<button class="iconbtn" data-action="delete" aria-label="Supprimer la publication" title="Supprimer">⋯</button>' : ''}
+    </div>
+    <div class="posttext">${esc(post.text)}</div>
+    <div class="postactions">
+      <button class="action ${liked ? 'active' : ''}" data-action="like" aria-label="J’aime"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11a4.8 4.8 0 0 1 8.8-2.6 4.8 4.8 0 0 1 8.8 2.6z"/></svg>${likeCount}</button>
+      <button class="action" data-action="comments" aria-label="Commentaires"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L4 20l1-4.8A8.4 8.4 0 1 1 21 11.5z"/></svg>${commentCount}</button>
+      ${isMine ? '' : '<span class="spacer"></span><button class="action" data-action="report">Signaler</button>'}
+    </div>
+  </article>`;
+}
+function renderFeed() {
+  const entries = Object.entries(state.posts || {}).filter(([, post]) => post && typeof post.text === 'string').sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+  $('#feed').innerHTML = entries.length ? entries.map(([id, post]) => renderPost(id, post)).join('') : '<div class="panel empty"><strong>Bienvenue sur Aura.</strong>Aucune publication pour le moment. Sois le premier à partager quelque chose.</div>';
+}
+function renderProfile() {
+  const profile = state.me;
+  if (!profile) return;
+  const ownPosts = Object.entries(state.posts || {}).filter(([, post]) => post?.uid === state.uid).sort((a, b) => (b[1].createdAt || 0) - (a[1].createdAt || 0));
+  $('#profileAvatar').textContent = initials(profile.displayName);
+  $('#profileName').textContent = profile.displayName || 'Membre Aura';
+  $('#profileUsername').textContent = '@' + (profile.username || 'membre');
+  $('#profileBio').textContent = profile.bio || 'Aucune biographie.';
+  $('#myPostCount').textContent = ownPosts.length;
+  $('#myLikeCount').textContent = ownPosts.reduce((total, [, post]) => total + Object.keys(post.likes || {}).length, 0);
+  $('#myPosts').innerHTML = ownPosts.length ? ownPosts.map(([id, post]) => renderPost(id, post)).join('') : '<div class="panel empty">Tu n’as pas encore publié.</div>';
+}
+function renderSearchResults(query = '') {
+  const normalized = query.trim().toLowerCase();
+  const members = Object.entries(state.profiles || {}).filter(([uid, profile]) => uid !== state.uid && profile && (!normalized || `${profile.username || ''} ${profile.displayName || ''}`.toLowerCase().includes(normalized)));
+  $('#searchResults').innerHTML = members.length ? members.map(([, profile]) => `<div class="panel useritem"><div class="avatar">${esc(initials(profile.displayName))}</div><div class="grow"><div class="username">${esc(profile.displayName || profile.username || 'Membre Aura')}</div><div class="bio">@${esc(profile.username || '')} · ${esc(profile.bio || 'Membre Aura')}</div></div></div>`).join('') : '<div class="panel empty">Aucun membre trouvé.</div>';
+}
+function searchUsers() { renderSearchResults($('#searchInput').value); }
+
+async function refreshAll() {
+  try {
+    const [postsSnapshot, profilesSnapshot] = await Promise.all([
+      get(ref(db, 'aura/posts')),
+      get(ref(db, 'aura/profiles'))
+    ]);
+    state.posts = postsSnapshot.val() || {};
+    state.profiles = profilesSnapshot.val() || {};
+    renderFeed();
+    if (state.view === 'profile') renderProfile();
+    if (state.view === 'explore') searchUsers();
+    setStatus('Synchronisé');
+  } catch (error) {
+    setStatus('Erreur de synchronisation');
+    toast(explainAuthError(error));
+  }
+}
+
+$('#showSignup').addEventListener('click', () => setAuthMode('signup'));
+$('#showLogin').addEventListener('click', () => setAuthMode('login'));
+
+$('#loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = $('#loginBtn');
+  $('#loginError').textContent = '';
+  setBusy(button, true, 'Connexion…');
+  state.authFlow = true;
+  try {
+    const credential = await signInWithEmailAndPassword(auth, $('#loginEmail').value.trim(), $('#loginPassword').value);
+    await loadUserSession(credential.user);
+  } catch (error) {
+    $('#loginError').textContent = explainAuthError(error);
+  } finally {
+    state.authFlow = false;
+    setBusy(button, false);
+  }
+});
+
+$('#signupForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = $('#signupBtn');
+  const displayName = $('#signupName').value.trim();
+  const username = $('#signupUsername').value.trim().toLowerCase();
+  const email = $('#signupEmail').value.trim();
+  const password = $('#signupPassword').value;
+  const confirmPassword = $('#signupConfirm').value;
+  $('#signupError').textContent = '';
+  if (displayName.length < 2) { $('#signupError').textContent = 'Le nom affiché doit contenir au moins 2 caractères.'; return; }
+  if (!/^[a-z0-9_.-]{3,20}$/.test(username)) { $('#signupError').textContent = 'Le pseudo doit contenir 3 à 20 caractères : lettres, chiffres, point, tiret ou tiret bas.'; return; }
+  if (password.length < 8) { $('#signupError').textContent = 'Le mot de passe doit contenir au moins 8 caractères.'; return; }
+  if (password !== confirmPassword) { $('#signupError').textContent = 'Les deux mots de passe ne correspondent pas.'; return; }
+  setBusy(button, true, 'Création…');
+  state.authFlow = true;
+  let createdUser = null;
+  let reserved = false;
+  try {
+    const credential = await createUserWithEmailAndPassword(auth, email, password);
+    createdUser = credential.user;
+    const usernameRef = await reserveUsername(username, createdUser.uid);
+    reserved = true;
+    await set(ref(db, `aura/profiles/${createdUser.uid}`), {
+      uid: createdUser.uid,
+      displayName,
+      username,
+      bio: '',
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    });
+    await updateProfile(createdUser, { displayName });
+    await loadUserSession(createdUser);
+    toast('Ton compte Aura est créé.');
+    $('#signupForm').reset();
+  } catch (error) {
+    if (createdUser) {
+      if (reserved) { try { await remove(ref(db, `aura/usernames/${username}`)); } catch (_) {} }
+      try { await deleteUser(createdUser); } catch (_) {}
+      try { await signOut(auth); } catch (_) {}
+      state.activeUid = null;
+    }
+    $('#signupError').textContent = explainAuthError(error);
+  } finally {
+    state.authFlow = false;
+    setBusy(button, false);
+  }
+});
+
+$('#forgotBtn').addEventListener('click', async () => {
+  const email = $('#loginEmail').value.trim();
+  if (!email) { $('#loginError').textContent = 'Saisis ton adresse e-mail avant de demander une réinitialisation.'; return; }
+  try {
+    await sendPasswordResetEmail(auth, email);
+    toast('E-mail de réinitialisation envoyé. Vérifie aussi les courriers indésirables.');
+  } catch (error) {
+    $('#loginError').textContent = explainAuthError(error);
+  }
+});
+
+$('#profileSetupForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const user = auth.currentUser;
+  if (!user) { showAuth(); return; }
+  const displayName = $('#setupName').value.trim();
+  const username = $('#setupUsername').value.trim().toLowerCase();
+  const bio = $('#setupBio').value.trim();
+  $('#profileSetupError').textContent = '';
+  if (displayName.length < 2 || !/^[a-z0-9_.-]{3,20}$/.test(username)) {
+    $('#profileSetupError').textContent = 'Vérifie le nom affiché et le pseudo (3 à 20 caractères).'; return;
+  }
+  try {
+    await writeNewProfile(user, { displayName, username, bio });
+    await loadUserSession(user);
+    toast('Profil Aura créé.');
+  } catch (error) {
+    $('#profileSetupError').textContent = explainAuthError(error);
+  }
+});
+
+$('#postText').addEventListener('input', () => { $('#charCount').textContent = $('#postText').value.length; });
+$('#postForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const text = $('#postText').value.trim();
+  if (!text || !state.user || !state.me) return;
+  const button = $('#publishBtn');
+  $('#postError').textContent = '';
+  setBusy(button, true, 'Publication…');
+  try {
+    const postRef = push(ref(db, 'aura/posts'));
+    await set(postRef, {
+      uid: state.uid,
+      username: state.me.username,
+      displayName: state.me.displayName,
+      text,
+      createdAt: Date.now()
+    });
+    $('#postText').value = '';
+    $('#charCount').textContent = '0';
+    toast('Publication partagée.');
+    showView('home');
+  } catch (error) {
+    $('#postError').textContent = explainAuthError(error);
+  } finally {
+    setBusy(button, false);
+  }
+});
+
+async function toggleLike(postId) {
+  const post = state.posts[postId];
+  if (!post || !state.user) return;
+  const likeRef = ref(db, `aura/posts/${postId}/likes/${state.uid}`);
+  if (post.likes?.[state.uid]) await remove(likeRef);
+  else await set(likeRef, true);
+}
+async function deletePost(postId) {
+  const post = state.posts[postId];
+  if (!post || post.uid !== state.uid) { toast('Tu ne peux supprimer que tes publications.'); return; }
+  if (!confirm('Supprimer définitivement cette publication ?')) return;
+  await remove(ref(db, `aura/posts/${postId}`));
+  toast('Publication supprimée.');
+}
+async function showComments(postId) {
+  const post = state.posts[postId];
+  if (!post) return;
+  const comments = Object.entries(post.comments || {}).sort((a, b) => (a[1].createdAt || 0) - (b[1].createdAt || 0));
+  $('#modal').innerHTML = `<div class="modalhead"><h3>Commentaires</h3><button class="iconbtn" id="closeModal" type="button" aria-label="Fermer">✕</button></div>
+    <div class="commentlist">${comments.length ? comments.map(([, comment]) => `<div class="comment"><strong>${esc(comment.displayName || comment.username || 'Membre Aura')}</strong><span class="muted tiny">@${esc(comment.username || '')}</span><p>${esc(comment.text || '')}</p></div>`).join('') : '<div class="empty">Aucun commentaire pour le moment.</div>'}</div>
+    <form id="commentForm"><input id="commentText" class="field" maxlength="500" required placeholder="Écrire un commentaire…"><button class="btn full" type="submit">Envoyer</button></form>`;
+  $('#modalBack').classList.add('open');
+  $('#closeModal').onclick = () => $('#modalBack').classList.remove('open');
+  $('#commentForm').onsubmit = async event => {
+    event.preventDefault();
+    const text = $('#commentText').value.trim();
+    if (!text) return;
+    try {
+      const commentRef = push(ref(db, `aura/posts/${postId}/comments`));
+      await set(commentRef, {
+        uid: state.uid,
+        username: state.me.username,
+        displayName: state.me.displayName,
+        text,
+        createdAt: Date.now()
+      });
+      $('#modalBack').classList.remove('open');
+      toast('Commentaire envoyé.');
+    } catch (error) { toast(explainAuthError(error)); }
+  };
+}
+async function handlePostAction(event) {
+  const button = event.target.closest('[data-action]');
+  if (!button) return;
+  const card = button.closest('[data-post]');
+  if (!card) return;
+  const id = card.dataset.post;
+  try {
+    if (button.dataset.action === 'like') await toggleLike(id);
+    else if (button.dataset.action === 'comments') await showComments(id);
+    else if (button.dataset.action === 'delete') await deletePost(id);
+    else if (button.dataset.action === 'report') {
+      const reportRef = push(ref(db, 'aura/reports'));
+      await set(reportRef, { postId: id, reporterUid: state.uid, createdAt: Date.now(), reason: 'Signalement utilisateur' });
+      toast('Signalement transmis.');
+    }
+  } catch (error) { toast(explainAuthError(error)); }
+}
+$('#feed').addEventListener('click', handlePostAction);
+$('#myPosts').addEventListener('click', handlePostAction);
+$('#searchBtn').addEventListener('click', searchUsers);
+$('#searchInput').addEventListener('input', searchUsers);
+$('#refreshBtn').addEventListener('click', refreshAll);
+$$('.navbtn').forEach(button => button.addEventListener('click', () => showView(button.dataset.view)));
+$('#editNameTop').addEventListener('click', () => editProfile());
+$('#editProfileBtn').addEventListener('click', () => editProfile());
+
+async function saveProfileChanges(profile) {
+  const oldUsername = state.me.username;
+  const newUsername = profile.username.toLowerCase();
+  let reservedNew = false;
+  if (newUsername !== oldUsername) {
+    await reserveUsername(newUsername, state.uid);
+    reservedNew = true;
+  }
+  try {
+    await update(ref(db, `aura/profiles/${state.uid}`), {
+      displayName: profile.displayName,
+      username: newUsername,
+      bio: profile.bio || '',
+      updatedAt: Date.now()
+    });
+    if (newUsername !== oldUsername) await remove(ref(db, `aura/usernames/${oldUsername}`));
+    await updateProfile(auth.currentUser, { displayName: profile.displayName });
+    state.me = { ...state.me, ...profile, username: newUsername };
+    renderProfile();
+  } catch (error) {
+    if (reservedNew) { try { await remove(ref(db, `aura/usernames/${newUsername}`)); } catch (_) {} }
+    throw error;
+  }
+}
+function editProfile() {
+  if (!state.me) return;
+  $('#modal').innerHTML = `<div class="modalhead"><h3>Modifier le profil</h3><button class="iconbtn" id="closeModal" type="button">✕</button></div>
+    <form id="editForm"><label for="editDisplay">Nom affiché</label><input class="field" id="editDisplay" maxlength="35" minlength="2" required value="${esc(state.me.displayName)}">
+    <label for="editHandle">Nom d’utilisateur</label><input class="field" id="editHandle" maxlength="20" minlength="3" pattern="[A-Za-z0-9_.-]{3,20}" required value="${esc(state.me.username)}">
+    <label for="editBio">Biographie</label><textarea class="field" id="editBio" maxlength="160">${esc(state.me.bio || '')}</textarea><p id="editError" class="error"></p><button class="btn full" type="submit">Enregistrer</button></form>`;
+  $('#modalBack').classList.add('open');
+  $('#closeModal').onclick = () => $('#modalBack').classList.remove('open');
+  $('#editForm').onsubmit = async event => {
+    event.preventDefault();
+    const profile = {
+      displayName: $('#editDisplay').value.trim(),
+      username: $('#editHandle').value.trim().toLowerCase(),
+      bio: $('#editBio').value.trim()
+    };
+    if (profile.displayName.length < 2 || !/^[a-z0-9_.-]{3,20}$/.test(profile.username)) {
+      $('#editError').textContent = 'Vérifie le nom affiché et le pseudo.'; return;
+    }
+    try {
+      await saveProfileChanges(profile);
+      $('#modalBack').classList.remove('open');
+      toast('Profil mis à jour.');
+    } catch (error) { $('#editError').textContent = explainAuthError(error); }
+  };
+}
+
+$('#logoutBtn').addEventListener('click', async () => {
+  if (!confirm('Se déconnecter de ton compte Aura ?')) return;
+  try {
+    await signOut(auth);
+    cleanupListeners();
+    state.activeUid = null; state.user = null; state.uid = null; state.me = null;
+    showAuth('login');
+    toast('Déconnexion réussie.');
+  } catch (error) { toast(explainAuthError(error)); }
+});
+$('#modalBack').addEventListener('click', event => { if (event.target === $('#modalBack')) $('#modalBack').classList.remove('open'); });
+
+async function start() {
+  try {
+    await setPersistence(auth, browserLocalPersistence);
+    onAuthStateChanged(auth, async user => {
+      if (state.authFlow) return;
+      if (!user) {
+        state.activeUid = null;
+        showAuth('login');
+        return;
+      }
+      try { await loadUserSession(user); }
+      catch (error) { showAuth('login'); $('#loginError').textContent = explainAuthError(error); }
+    });
+  } catch (error) {
+    showAuth('login');
+    $('#loginError').textContent = explainAuthError(error);
+  }
+}
+
+start();
+</script>
+</body>
+</html>
